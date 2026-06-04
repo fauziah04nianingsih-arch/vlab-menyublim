@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLab – Menyublim (Kelas IV SD/MI) - Edisi Presisi Jarak Melayang</title>
+    <style>
+        /* Desain Background & Tema Anak-Anak Tepercaya */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            color: #1e293b;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 4px solid #38bdf8;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px dashed #38bdf8;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #0284c7;
+            margin: 0;
+            font-size: 2.3rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        header h2 {
+            color: #0369a1;
+            margin: 5px 0 0 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        h3 {
+            color: #0369a1;
+            border-left: 5px solid #0284c7;
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+
+        .info-box {
+            background-color: #f0f9ff;
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #bae6fd;
+            margin-bottom: 10px;
+        }
+
+        /* Grid Alat & Bahan */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .tool-card {
+            background: #ffffff;
+            border: 2px solid #bae6fd;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .tool-icon {
+            font-size: 2.3rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #334155;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        /* Area Lab Utama - Satu Baris Sejajar */
+        .lab-area {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+            border: 2px dashed #94a3b8;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            min-height: 320px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 20px;
+            gap: 10px;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .drop-zone {
+            flex: 1;
+            min-width: 110px;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+        }
+
+        .object-label {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #475569;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .small-notice {
+            font-size: 0.7rem;
+            color: #ea580c;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Area Peletakan Tutup */
+        .lid-drop-area {
+            width: 95px;
+            height: 70px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Kotak Penyimpanan */
+        .closed-box-wrapper {
+            width: 110px;
+            height: 75px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .box-lid {
+            width: 114px;
+            height: 14px;
+            background-color: #475569;
+            border: 2px solid #334155;
+            border-radius: 4px;
+            position: absolute;
+            bottom: 75px;
+            z-index: 5;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .box-body {
+            width: 106px;
+            height: 75px;
+            background-color: #64748b;
+            border: 3px solid #475569;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 2px;
+            z-index: 3;
+            box-sizing: border-box;
+        }
+
+        /* Timbangan Digital - Duduk Statis */
+        .scale-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+        }
+
+        .scale-plate {
+            width: 110px;
+            height: 10px;
+            background-color: #94a3b8;
+            border: 2px solid #64748b;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 0px;
+            margin-bottom: 0px;
+            z-index: 4;
+        }
+
+        .scale-base {
+            width: 100px;
+            height: 45px;
+            background-color: #334155;
+            border-radius: 0 0 8px 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00ffcc;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+
+        .scale-screen {
+            background-color: #0f172a;
+            width: 95%;
+            height: 25px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        /* Gelas Ukur Polos Bersih */
+        .beaker {
+            width: 110px;
+            height: 160px;
+            border: 4px solid #94a3b8;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 2px;
+            box-sizing: border-box;
+        }
+
+        /* Balok Dry Ice Utama */
+        .dry-ice-block {
+            width: 65px;
+            height: 50px;
+            background: linear-gradient(135deg, #f1f5f9, #cbd5e1);
+            border: 3px solid #94a3b8;
+            border-radius: 6px;
+            box-shadow: 0 0 6px rgba(226, 232, 240, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: #334155;
+            text-align: center;
+            cursor: grab;
+            z-index: 10;
+            user-select: none;
+            margin-bottom: 0px;
+            box-sizing: border-box;
+            transition: margin-bottom 0.2s ease;
+        }
+
+        /* Efek Gas Berskala Interaktif */
+        .smoke {
+            position: absolute;
+            width: 90px;
+            height: 80px;
+            top: 25px;
+            background: radial-gradient(circle, rgba(203,213,225,0.95) 0%, rgba(241,245,249,0.5) 55%, rgba(255,255,255,0) 75%);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 6;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        @keyframes sub-smoke {
+            0% { transform: translateY(15px) scale(var(--smoke-scale-start, 0.7)); opacity: 0; }
+            40% { opacity: 0.85; }
+            100% { transform: translateY(-65px) scale(var(--smoke-scale-end, 1.3)); opacity: 0; }
+        }
+
+        .anim-smoke {
+            animation: sub-smoke 1.4s infinite linear;
+        }
+
+        /* Dashboard Kompak Indikator */
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #bae6fd;
+            min-width: 100px;
+            height: 180px;
+            align-self: flex-end;
+        }
+
+        .thermometer-visual {
+            width: 16px;
+            height: 80px;
+            background: #cbd5e1;
+            border-radius: 8px;
+            position: relative;
+            margin-bottom: 5px;
+            overflow: hidden;
+        }
+
+        .thermo-fluid {
+            width: 100%;
+            height: 20%;
+            background: #ef4444;
+            position: absolute;
+            bottom: 0;
+            transition: height 0.5s ease;
+        }
+
+        .counter-text {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin: 2px 0;
+        }
+
+        /* Notifikasi Praktikum Selesai */
+        .status-alert-box {
+            display: none;
+            background-color: #dcfce7;
+            border: 2px solid #22c55e;
+            color: #166534;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Tampilan Log Rekam Digital */
+        .digital-log-box {
+            display: none;
+            background-color: #eff6ff;
+            border: 2px solid #3b82f6;
+            color: #1e3a8a;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 15px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .digital-log-box h5 {
+            margin: 0 0 10px 0;
+            color: #2563eb;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-bottom: 2px solid #bfdbfe;
+            padding-bottom: 5px;
+        }
+
+        .log-item {
+            margin: 6px 0;
+            padding-left: 10px;
+            border-left: 3px solid #3b82f6;
+        }
+
+        /* Kelompok Tombol Kontrol */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background-color: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .btn-warning { background-color: #ea580c; }
+        .btn-success { background-color: #22c55e; }
+
+        .submit-container {
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 2px solid #bae6fd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th { background-color: #0284c7; color: white; }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        /* Font Sama Tebal dengan Label Pertanyaan */
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #1e293b;
+            background-color: #fafafa;
+        }
+
+        /* Pembahasan & Diagram */
+        .pembahasan {
+            background-color: #f0fdf4;
+            border: 2px dashed #22c55e;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            margin-bottom: 35px;
+        }
+
+        .diagram-menyublim {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .diagram-node {
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+        }
+
+        .node-padat { background-color: #3b82f6; box-shadow: 0 4px #1d4ed8; }
+        .node-gas { background-color: #94a3b8; box-shadow: 0 4px #475569; }
+        .diagram-arrow { font-size: 1.5rem; color: #ea580c; text-align: center; }
+
+        .download-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>VLab – Menyublim</h1>
+        <h2>"untuk kelas IV SD/MI"</h2>
+        <p>Media interaktif untuk mengamati perubahan wujud zat</p>
+    </header>
+
+    <h3>📝 Identitas Peserta Didik</h3>
+    <div class="info-box">
+        <div class="form-group">
+            <label for="nama">Nama Lengkap:</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkapmu...">
+        </div>
+        <div class="form-group">
+            <label for="kelas">Kelas / Nomor Absen:</label>
+            <input type="text" id="kelas" placeholder="Contoh: IV A / 01">
+        </div>
+        <div class="form-group">
+            <label for="sekolah">Asal Sekolah / Madrasah:</label>
+            <input type="text" id="sekolah" placeholder="Masukkan nama sekolahmu...">
+        </div>
+    </div>
+
+    <h3>🎯 Tujuan Praktikum</h3>
+    <div class="info-box">
+        <ol style="margin: 0; padding-left: 20px; color: #334155;">
+            <li>Mengamati proses perubahan wujud zat menyublim.</li>
+            <li>Menjelaskan bahwa menyublim merupakan perubahan wujud zat dari padat menjadi gas.</li>
+        </ol>
+    </div>
+
+    <h3>🧪 Alat dan Bahan</h3>
+    <div class="tools-grid">
+        <div class="tool-card"><span class="tool-icon">🧊</span>Dry Ice (Es Kering)</div>
+        <div class="tool-card"><span class="tool-icon">📦</span>Wadah Penyimpanan</div>
+        <div class="tool-card"><span class="tool-icon">⚖️</span>Timbangan Digital</div>
+        <div class="tool-card"><span class="tool-icon">🧪</span>Gelas Ukur Transparan</div>
+        <div class="tool-card"><span class="tool-icon">🌡️</span>Thermometer & Timer</div>
+    </div>
+
+    <h3>📋 Petunjuk Kerja</h3>
+    <div class="info-box" style="background-color: #fffbeb; border-color: #fef08a; color: #78350f;">
+        <ol style="margin: 0; padding-left: 20px; line-height: 1.6;">
+            <li>Geser <b>Tutup Kotak</b> abu-abu tipis ke area sebelah kiri untuk membuka kotak penyimpanan.</li>
+            <li>Geser <b>Dry Ice</b> ke atas timbangan digital untuk mencatat berat awal objek.</li>
+            <li>Geser kembali <b>Dry Ice</b> tersebut ke bagian dalam Gelas Ukur transparan.</li>
+            <li>Klik tombol <b>"Mulai Simulasi"</b> untuk melihat kepulan uap gas dan perubahan suhu!</li>
+        </ol>
+    </div>
+
+    <h3>🖥️ Area Simulasi Laboratorium Virtual</h3>
+    
+    <div class="lab-area">
+        <div class="drop-zone" ondragover="allowDrop(event)" ondrop="handleLidDrop(event)">
+            <span class="small-notice">Lepas Sini</span>
+            <div class="lid-drop-area" id="zone-lid-aside"></div>
+            <div class="object-label">Tutup Kotak</div>
+        </div>
+
+        <div class="drop-zone" id="zone-storage" ondragover="allowDrop(event)" ondrop="handleDryIceDrop(event, 'storage')">
+            <span class="small-notice">Geser Tutup</span>
+            <div class="closed-box-wrapper">
+                <div class="box-lid" id="box-lid" draggable="true" ondragstart="handleLidDragStart(event)"></div>
+                <div class="box-body" id="box-body">
+                    <div class="dry-ice-block" id="dry-ice-obj" draggable="true" ondragstart="handleDryIceDragStart(event)">Dry Ice</div>
+                </div>
+            </div>
+            <div class="object-label">Kotak Penyimpanan</div>
+        </div>
+
+        <div class="drop-zone" id="zone-scale" ondragover="allowDrop(event)" ondrop="handleDryIceDrop(event, 'scale')">
+            <div class="scale-wrapper">
+                <div class="scale-plate" id="scale-plate-surface"></div>
+                <div class="scale-base">
+                    <div class="scale-screen" id="scale-display">0.0 g</div>
+                </div>
+            </div>
+            <div class="object-label">Timbangan Digital</div>
+        </div>
+
+        <div class="drop-zone" id="zone-beaker" ondragover="allowDrop(event)" ondrop="handleDryIceDrop(event, 'beaker')">
+            <div class="beaker" id="beaker-core">
+                <div class="smoke" id="smoke-effect"></div>
+            </div>
+            <div class="object-label">Gelas Ukur</div>
+        </div>
+
+        <div class="dashboard">
+            <span style="font-size: 0.75rem; font-weight: bold; color:#475569;">Termometer</span>
+            <div class="thermometer-visual">
+                <div class="thermo-fluid" id="thermo-fluid"></div>
+            </div>
+            <div class="counter-text" id="suhu-display">25°C</div>
+            <hr style="width: 100%; border: 1px solid #bae6fd; margin: 4px 0;">
+            <span style="font-size: 0.75rem; font-weight: bold; color:#475569;">Timer</span>
+            <div class="counter-text" id="timer-display">0 Menit</div>
+        </div>
+    </div>
+
+    <div class="status-alert-box" id="finished-alert">
+        🎉 Praktikum Selesai! Balok Dry Ice telah habis menguap sepenuhnya menjadi gas/uap udara.
+    </div>
+
+    <div class="digital-log-box" id="digital-log">
+        <h5>💾 HASIL REKAM DIGITAL LABORATORIUM:</h5>
+        <div class="log-item"><b>[00 Menit]</b> - Suhu Terukur: <b>-78 °C</b> | Wujud Kondisi: <b>Padat Utuh</b></div>
+        <div class="log-item"><b>[05 Menit]</b> - Suhu Terukur: <b>-60 °C</b> | Wujud Kondisi: <b>Padat & Mulai Mengecil</b></div>
+        <div class="log-item"><b>[10 Menit]</b> - Suhu Terukur: <b>-40 °C</b> | Wujud Kondisi: <b>Padat Setengah Ukuran</b></div>
+        <div class="log-item"><b>[15 Menit]</b> - Suhu Terukur: <b>-20 °C</b> | Wujud Kondisi: <b>Padat Tinggal Sedikit</b></div>
+        <div class="log-item" style="border-left-color: #22c55e;"><b>[20 Menit]</b> - Suhu Terukur: <b>0 °C</b> | Wujud Kondisi: <span style="color: #166534; font-weight: bold;">Habis Menguap Sepenuhnya Menjadi Gas/Uap Udara</span></div>
+    </div>
+
+    <div class="btn-group">
+        <button id="start-btn" onclick="startLabProcess()" disabled>Mulai Simulasi</button>
+        <button id="reset-btn" class="btn-warning" onclick="resetLabElements()">Ulangi</button>
+    </div>
+
+    <h3>📊 Tabel Hasil Pengamatan</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Waktu Pengamatan</th>
+                <th>Suhu (°C) (Isi Sesuai Termometer)</th>
+                <th>Wujud / Kondisi Balok Dry Ice (Pilihan)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><b>0 Menit</b></td><td><input type="text" id="suhu-0" placeholder="... °C"></td>
+                <td><select id="wujud-0"><option value="">--Pilih--</option><option value="Padat Utuh">Padat Utuh</option><option value="Cair">Cair</option></select></td></tr>
+            <tr><td><b>5 Menit</b></td><td><input type="text" id="suhu-5" placeholder="... °C"></td>
+                <td><select id="wujud-5"><option value="">--Pilih--</option><option value="Padat & Mulai Mengecil">Padat & Mulai Mengecil</option><option value="Mencair">Mencair</option></select></td></tr>
+            <tr><td><b>10 Menit</b></td><td><input type="text" id="suhu-10" placeholder="... °C"></td>
+                <td><select id="wujud-10"><option value="">--Pilih--</option><option value="Padat Setengah Ukuran">Padat Setengah Ukuran</option><option value="Menjadi Air">Menjadi Air</option></select></td></tr>
+            <tr><td><b>15 Menit</b></td><td><input type="text" id="suhu-15" placeholder="... °C"></td>
+                <td><select id="wujud-15"><option value="">--Pilih--</option><option value="Padat Tinggal Sedikit">Padat Tinggal Sedikit</option><option value="Membeku">Membeku</option></select></td></tr>
+            <tr><td><b>20 Menit</b></td><td><input type="text" id="suhu-20" placeholder="... °C"></td>
+                <td><select id="wujud-20"><option value="">--Pilih--</option><option value="Habis Menjadi Gas">Habis Menjadi Gas</option><option value="Menjadi Air Es">Menjadi Air Es</option></select></td></tr>
+        </tbody>
+    </table>
+
+    <h3>❓ Pertanyaan Pendukung</h3>
+    <div class="form-group">
+        <label>1. Apa yang terjadi pada ukuran balok Dry Ice dari menit ke-0 hingga menit ke-20?</label>
+        <textarea id="q1" rows="2" placeholder="Jawabanmu..."></textarea>
+    </div>
+    <div class="form-group">
+        <label>2. Apakah kamu melihat genangan air di dalam gelas ukur saat Dry Ice mengecil dan habis?</label>
+        <textarea id="q2" rows="2" placeholder="Jawabanmu..."></textarea>
+    </div>
+    <div class="form-group">
+        <label>3. Gas/asap putih yang keluar dari gelas ukur menunjukkan perubahan wujud dari zat ... menjadi zat ...</label>
+        <textarea id="q3" rows="2" placeholder="Jawabanmu..."></textarea>
+    </div>
+    <div class="form-group">
+        <label>4. Sebutkan contoh lain peristiwa sehari-hari yang menunjukkan terjadinya peristiwa menyublim?</label>
+        <textarea id="q4" rows="3" placeholder="Tuliskan contoh benda/peristiwa di sekitarmu..."></textarea>
+    </div>
+
+    <h3>💡 Kesimpulan</h3>
+    <div class="form-group">
+        <label>Tuliskan kesimpulanmu tentang praktikum "Menyublim" ini:</label>
+        <textarea id="kesimpulan" rows="3" placeholder="Menyublim adalah perubahan wujud dari..."></textarea>
+    </div>
+
+    <div class="submit-container">
+        <button style="background-color: #f59e0b; padding: 14px 30px;" onclick="showExplanationSection()">Kirim & Lihat Pembahasan</button>
+    </div>
+
+    <div class="pembahasan" id="pembahasan-section" style="display: none;">
+        <h4>📖 Pembahasan Materi (Kunci Jawaban)</h4>
+        <p>Hebat! Kamu telah berhasil menuntaskan seluruh proses praktikum. Berikut pembahasan teorinya:</p>
+        
+        <div class="diagram-menyublim">
+            <div class="diagram-node node-padat">ZAT PADAT<br>(Dry Ice)</div>
+            <div class="diagram-arrow">👉 MENYUBLIM 👉<br><small style="color: #64748b;">(Menyerap Panas)</small></div>
+            <div class="diagram-node node-gas">ZAT GAS<br>(Gas CO2)</div>
+        </div>
+
+        <p><b>Dry Ice (Es Kering)</b> merupakan gas karbon dioksida murni yang dipadatkan pada suhu ekstrim dingin (-78°C). Saat dikeluarkan di ruang terbuka, ia menyerap energi panas dari udara sekitar.</p>
+        <p>Zat ini mengalami keunikan khusus karena langsung menyusut dan habis menguap ke udara bebas menjadi <b>gas/uap putih</b> tanpa melalui fase cair terlebih dahulu. Kejadian nyata ini membuktikan peristiwa fisika perubahan wujud <b>MENYUBLIM</b>.</p>
+    </div>
+
+    <div class="download-container">
+        <button class="download-btn btn-success" onclick="generateReportWord()">Download Hasil Praktikum (Word / .doc)</button>
+    </div>
+
+</div>
+
+<script>
+    let hasWeighed = false;
+    let currentContainer = "storage"; 
+    let timerInterval;
+    let baseWidth = 65, baseHeight = 50;
+
+    const dryIce = document.getElementById('dry-ice-obj');
+    const boxLid = document.getElementById('box-lid');
+    const scaleDisplay = document.getElementById('scale-display');
+    const startBtn = document.getElementById('start-btn');
+    const smokeEffect = document.getElementById('smoke-effect');
+    const timerDisplay = document.getElementById('timer-display');
+    const suhuDisplay = document.getElementById('suhu-display');
+    const thermoFluid = document.getElementById('thermo-fluid');
+    const finishedAlert = document.getElementById('finished-alert');
+    const logBox = document.getElementById('digital-log');
+
+    // Drag & Drop Tutup Kotak
+    function handleLidDragStart(e) {
+        if(currentContainer === "simulating" || currentContainer === "done") { e.preventDefault(); return; }
+        e.dataTransfer.setData("text/lid", e.target.id);
+    }
+
+    // Peletakan Tutup Kotak ke Samping
+    function handleLidDrop(e) {
+        e.preventDefault();
+        const data = e.dataTransfer.getData("text/lid");
+        if(data) {
+            document.getElementById('zone-lid-aside').appendChild(boxLid);
+            boxLid.style.position = "static";
+            boxLid.style.width = "100%";
+        }
+    }
+
+    // Drag & Drop Dry Ice
+    function handleDryIceDragStart(e) {
+        if(currentContainer === "simulating" || currentContainer === "done") { e.preventDefault(); return; }
+        e.dataTransfer.setData("text/dryice", e.target.id);
+    }
+
+    function allowDrop(e) {
+        e.preventDefault();
+    }
+
+    // Penanganan Penempatan Dry Ice di Zona Tertentu
+    function handleDryIceDrop(e, targetZone) {
+        e.preventDefault();
+        if(currentContainer === "simulating" || currentContainer === "done") return;
+
+        const data = e.dataTransfer.getData("text/dryice");
+        if(!data) return;
+
+        if (targetZone === 'storage') {
+            document.getElementById('box-body').appendChild(dryIce);
+            dryIce.style.marginBottom = "0px"; // Normal di dalam kotak
+            scaleDisplay.innerText = "0.0 g";
+            currentContainer = "storage";
+            startBtn.disabled = true;
+        } 
+        else if (targetZone === 'scale') {
+            document.getElementById('scale-plate-surface').appendChild(dryIce);
+            dryIce.style.marginBottom = "11px"; // Melayang ± 0.3 cm tepat di atas permukaan timbangan
+            scaleDisplay.innerText = "100.0 g";
+            hasWeighed = true;
+            currentContainer = "scale";
+            startBtn.disabled = true;
+        } 
+        else if (targetZone === 'beaker') {
+            document.getElementById('beaker-core').appendChild(dryIce);
+            dryIce.style.marginBottom = "0px"; // Normal menyentuh dasar gelas ukur
+            scaleDisplay.innerText = "0.0 g";
+            currentContainer = "beaker";
+            if (hasWeighed) {
+                startBtn.disabled = false;
+            }
+        }
+    }
+
+    // Jalannya Proses Utama Simulasi Praktikum
+    function startLabProcess() {
+        if(currentContainer !== "beaker" || !hasWeighed) return;
+        
+        let min = 0;
+        currentContainer = "simulating";
+        startBtn.disabled = true;
+        dryIce.setAttribute("draggable", "false");
+        boxLid.setAttribute("draggable", "false");
+        
+        // Memulai animasi asap dasar
+        smokeEffect.classList.add('anim-smoke');
+
+        timerInterval = setInterval(() => {
+            min++;
+            timerDisplay.innerText = min + " Menit";
+
+            // Mengatur volume uap gas makin tebal secara akumulatif saat dry ice mau habis
+            let gasIntensity = min / 20; 
+            smokeEffect.style.setProperty('--smoke-scale-start', (0.6 + (gasIntensity * 0.4))); 
+            smokeEffect.style.setProperty('--smoke-scale-end', (1.2 + (gasIntensity * 0.8)));
+
+            if (min <= 5) {
+                let p = min / 5;
+                let s = Math.round(-78 + (18 * p));
+                suhuDisplay.innerText = s + "°C";
+                thermoFluid.style.height = (20 + (p * 10)) + "%";
+                dryIce.style.width = (baseWidth * (1 - p * 0.25)) + "px";
+                dryIce.style.height = (baseHeight * (1 - p * 0.25)) + "px";
+            } 
+            else if (min <= 10) {
+                let p = (min - 5) / 5;
+                let s = Math.round(-60 + (20 * p));
+                suhuDisplay.innerText = s + "°C";
+                thermoFluid.style.height = (30 + (p * 15)) + "%";
+                dryIce.style.width = (baseWidth * 0.75 * (1 - p * 0.33)) + "px";
+                dryIce.style.height = (baseHeight * 0.75 * (1 - p * 0.33)) + "px";
+            } 
+            else if (min <= 15) {
+                let p = (min - 10) / 5;
+                let s = Math.round(-40 + (20 * p));
+                suhuDisplay.innerText = s + "°C";
+                thermoFluid.style.height = (45 + (p * 15)) + "%";
+                dryIce.style.width = (baseWidth * 0.5 * (1 - p * 0.5)) + "px";
+                dryIce.style.height = (baseHeight * 0.5 * (1 - p * 0.5)) + "px";
+            } 
+            else if (min <= 20) {
+                let p = (min - 15) / 5;
+                let s = Math.round(-20 + (20 * p));
+                suhuDisplay.innerText = s + "°C";
+                thermoFluid.style.height = (60 + (p * 20)) + "%";
+                
+                if (min === 20) {
+                    dryIce.style.display = 'none';
+                    smokeEffect.classList.remove('anim-smoke');
+                } else {
+                    dryIce.style.width = (baseWidth * 0.25 * (1 - p)) + "px";
+                    dryIce.style.height = (baseHeight * 0.25 * (1 - p)) + "px";
+                }
+            }
+
+            if (min >= 20) {
+                clearInterval(timerInterval);
+                currentContainer = "done";
+                finishedAlert.style.display = "block";
+                logBox.style.display = "block";
+            }
+        }, 180); 
+    }
+
+    // Mengembalikan Semua Kondisi Lab ke Semula
+    function resetLabElements() {
+        clearInterval(timerInterval);
+        currentContainer = "storage";
+        hasWeighed = false;
+
+        boxLid.style.position = "absolute";
+        boxLid.style.width = "114px";
+        document.getElementById('zone-storage').querySelector('.closed-box-wrapper').appendChild(boxLid);
+        
+        startBtn.disabled = true;
+        dryIce.style.display = 'flex';
+        dryIce.setAttribute("draggable", "true");
+        boxLid.setAttribute("draggable", "true");
+        dryIce.style.width = baseWidth + "px";
+        dryIce.style.height = baseHeight + "px";
+        dryIce.style.marginBottom = "0px"; 
+        
+        smokeEffect.style.setProperty('--smoke-scale-start', 0.7);
+        smokeEffect.style.setProperty('--smoke-scale-end', 1.3);
+        
+        document.getElementById('box-body').appendChild(dryIce);
+        scaleDisplay.innerText = "0.0 g";
+        smokeEffect.classList.remove('anim-smoke');
+        timerDisplay.innerText = "0 Menit";
+        suhuDisplay.innerText = "25°C";
+        thermoFluid.style.height = "20%";
+        
+        finishedAlert.style.display = "none";
+        logBox.style.display = "none";
+        document.getElementById('pembahasan-section').style.display = 'none';
+    }
+
+    function showExplanationSection() {
+        const check = document.getElementById('kesimpulan').value;
+        if(!check) return;
+        document.getElementById('pembahasan-section').style.display = 'block';
+        document.getElementById('pembahasan-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function generateReportWord() {
+        const nama = document.getElementById('nama').value || "Belum diisi";
+        const kelas = document.getElementById('kelas').value || "Belum diisi";
+        const sekolah = document.getElementById('sekolah').value || "Belum diisi";
+        
+        const konten = `
+LAPORAN PRAKTIKUM DIGITAL - VLAB MENYUBLIM (KELAS IV SD/MI)
+STATUS KINERJA: PESERTA DIDIK SUDAH MELAKUKAN PRAKTIKUM MANDIRI
+
+I. IDENTITAS SISWA
+Nama Lengkap    : ${nama}
+Kelas/No. Absen : ${kelas}
+Asal Sekolah    : ${sekolah}
+
+II. REKAM DATA DIGITAL LABORATORIUM (0-20 MENIT)
+* Menit 0  -> Suhu: -78°C | Wujud Zat: Padat Utuh
+* Menit 5  -> Suhu: -60°C | Wujud Zat: Padat & Mulai Mengecil
+* Menit 10 -> Suhu: -40°C | Wujud Zat: Padat Menjadi Setengah Ukuran
+* Menit 15 -> Suhu: -20°C | Wujud Zat: Padat Tinggal Sedikit (Sangat Kecil)
+* Menit 20 -> Suhu: 0°C   | Wujud Zat: Habis Menguap Sepenuhnya Menjadi Gas/Uap Udara
+
+III. JAWABAN PERTANYAAN EVALUASI
+1. Perubahan Ukuran Es: ${document.getElementById('q1').value || "-"}
+2. Keberadaan Air: ${document.getElementById('q2').value || "-"}
+3. Analisis Gas Putih: ${document.getElementById('q3').value || "-"}
+4. Contoh Peristiwa Menyublim Lainnya: ${document.getElementById('q4').value || "-"}
+
+IV. KESIMPULAN BELAJAR SISWA
+${document.getElementById('kesimpulan').value || "-"}
+        `;
+
+        const blob = new Blob([konten], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Laporan_VLab_Menyublim_${nama.replace(/ /g, "_")}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+</script>
+
+</body>
+</html>
